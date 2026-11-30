@@ -1,0 +1,261 @@
+/* Farben für Light Mode (Standard) */
+:root {
+    --hintergrund: #c2d4e8;
+    --text: #16181d;
+    --akzent: #e64833;
+    --box: #16181d;
+    --box-text: #ffffff;
+}
+
+/* Farben für Dark Mode */
+body.dark {
+    --hintergrund: #141518;
+    --text: #f3f4f6;
+    --akzent: #ff5a43;
+    --box: #1f2126;
+    --box-text: #f3f4f6;
+}
+
+/* Grundaufbau */
+body {
+    margin: 0;
+    background-color: var(--hintergrund);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    font-size: 56px;
+    line-height: 1;
+    margin: 15px 0 20px 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Navigation oben */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--text);
+}
+
+.logo {
+    font-family: monospace;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--text);
+}
+
+nav a {
+    font-family: monospace;
+    text-decoration: none;
+    color: var(--text);
+    margin: 0 15px;
+}
+
+nav a.aktiv {
+    font-weight: bold;
+    border-bottom: 2px solid var(--akzent);
+}
+
+#dark-button {
+    background-color: var(--text);
+    color: var(--hintergrund);
+    border: none;
+    padding: 8px 14px;
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Kleine rote Labels */
+.rot-label {
+    background-color: var(--akzent);
+    color: white;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+.rot-text {
+    color: var(--akzent);
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Startseite: Hero-Bereich */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-bild {
+    flex: 1;
+}
+
+/* Schwarzer Banner */
+.banner {
+    background-color: var(--box);
+    color: var(--box-text);
+    font-family: monospace;
+    font-size: 12px;
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 30px;
+}
+
+/* 3 Karten auf der Startseite */
+.drei-spalten {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.karte {
+    border: 1px solid var(--text);
+    padding: 15px;
+    text-align: center;
+}
+
+.karte p {
+    text-align: left;
+}
+
+.karte img {
+    max-height: 320px;
+    margin-top: 15px;
+}
+
+/* Bilder im Dark Mode wechseln */
+.bild-dunkel {
+    display: none;
+}
+
+body.dark .bild-hell {
+    display: none;
+}
+
+body.dark .bild-dunkel {
+    display: inline;
+}
+
+/* Dunkle Box (Technische Daten & Impressum) */
+.dunkel-box {
+    background-color: var(--box);
+    color: var(--box-text);
+    padding: 25px;
+}
+
+.daten-zeile {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 15px;
+    font-family: monospace;
+}
+
+/* 2 Spalten (Über mich & Kontakt) */
+.zwei-spalten {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.story-bild {
+    margin-top: 20px;
+    display: block;
+}
+
+.dunkel-box h3 {
+    color: var(--akzent);
+    font-family: monospace;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.dunkel-box p {
+    font-size: 13px;
+}
+
+/* Formular auf der Kontaktseite */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea {
+    margin-top: 6px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--text);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.senden-btn {
+    background-color: var(--text);
+    color: var(--hintergrund);
+    border: none;
+    padding: 14px;
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Footer unten */
+footer {
+    border-top: 1px solid var(--text);
+    padding: 15px 40px;
+    text-align: right;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+/* Handy-Ansicht (Responsive) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .hero {
+        flex-direction: column;
+    }
+
+    .drei-spalten, .zwei-spalten {
+        grid-template-columns: 1fr;
+    }
+
+    .daten-zeile {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .banner {
+        display: none;
+    }
+}

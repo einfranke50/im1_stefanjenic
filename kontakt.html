@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECK // 8.25 - Kontakt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">DECK // 8.25</a>
+    <nav>
+        <a href="index.html">01 HOME</a>
+        <a href="ueber-mich.html">02 ÜBER MICH &amp; IMPRESSUM</a>
+        <a href="kontakt.html" class="aktiv">03 KONTAKT</a>
+    </nav>
+    <button id="dark-button" onclick="wechselModus()">DARK MODE</button>
+</header>
+
+<main class="zwei-spalten">
+    <section>
+        <span class="rot-label">GET IN TOUCH</span>
+        <h1>LET'S<br>TALK.</h1>
+    </section>
+
+    <section>
+        <form action="#" method="post">
+            <label for="name" class="rot-text">01 // NAME</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email" class="rot-text">02 // E-MAIL</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="nachricht" class="rot-text">03 // NACHRICHT</label>
+            <textarea id="nachricht" name="nachricht" rows="6" required></textarea>
+
+            <button type="submit" class="senden-btn">ABSENDEN</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>8.25" DECK</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

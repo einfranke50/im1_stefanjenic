@@ -1,10 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Skateboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECK // 8.25 - Home</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<header>
+    <a href="index.html" class="logo">DECK // 8.25</a>
+    <nav>
+        <a href="index.html" class="aktiv">01 HOME</a>
+        <a href="ueber-mich.html">02 ÜBER MICH &amp; IMPRESSUM</a>
+        <a href="kontakt.html">03 KONTAKT</a>
+    </nav>
+    <button id="dark-button" onclick="wechselModus()">DARK MODE</button>
+</header>
+
+<main>
+    <!-- Oben: Titel links, Bild rechts -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="rot-label">7-PLY MAPLE</span>
+            <h1>8.25"<br>MEDIUM<br>CONCAVE</h1>
+            <p>Unbranded Canadian Maple Deck. Keine Logos, kein Hype – nur 7 Lagen gepresstes Ahornholz für maximale Kontrolle.</p>
+        </div>
+        <div class="hero-bild">
+            <img src="images/AI_Bild_Skateboard.png" alt="Skater macht einen Trick">
+        </div>
+    </section>
+
+    <!-- Schwarzer Streifen -->
+    <div class="banner">
+        8.25" WIDTH — 31.8" LENGTH — 14.25" WHEELBASE — 7-PLY CANADIAN MAPLE — MEDIUM CONCAVE
+    </div>
+
+    <!-- 3 Ansichten nebeneinander -->
+    <section class="drei-spalten">
+        <article class="karte">
+            <p class="rot-text">SIDE PROFILE</p>
+            <img src="images/seite_hell.png" alt="Deck Seite hell" class="bild-hell">
+            <img src="images/seite_dunkel.png" alt="Deck Seite dunkel" class="bild-dunkel">
+        </article>
+
+        <article class="karte">
+            <p class="rot-text">BOTTOM</p>
+            <img src="images/unten_hell.png" alt="Deck Unten hell" class="bild-hell">
+            <img src="images/unten_dunkel.png" alt="Deck Unten dunkel" class="bild-dunkel">
+        </article>
+
+        <article class="karte">
+            <p class="rot-text">TOP VIEW</p>
+            <img src="images/oben_hell.png" alt="Deck Oben hell" class="bild-hell">
+            <img src="images/oben_dunkel.png" alt="Deck Oben dunkel" class="bild-dunkel">
+        </article>
+    </section>
+
+    <!-- Technische Daten unten -->
+    <section class="dunkel-box">
+        <p class="rot-text">TECHNISCHE DATEN</p>
+        <div class="daten-zeile">
+            <div>
+                <small>BREITE</small>
+                <p>8.25 INCH (20.95 CM)</p>
+            </div>
+            <div>
+                <small>KONSTRUKTION</small>
+                <p>7-PLY HARD ROCK MAPLE</p>
+            </div>
+            <div>
+                <small>CONCAVE</small>
+                <p>MEDIUM / STEEP KICK</p>
+            </div>
+            <div>
+                <small>PRESSUNG</small>
+                <p>COLD-PRESSED EPOXY</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>8.25" DECK</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
