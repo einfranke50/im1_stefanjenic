@@ -1,78 +1,46 @@
-/* Farben für Light Mode (Standard) */
-:root {
-    --hintergrund: #c2d4e8;
-    --text: #16181d;
-    --akzent: #e64833;
-    --box: #16181d;
-    --box-text: #ffffff;
-}
-
-/* Farben für Dark Mode */
-body.dark {
-    --hintergrund: #141518;
-    --text: #f3f4f6;
-    --akzent: #ff5a43;
-    --box: #1f2126;
-    --box-text: #f3f4f6;
-}
-
-/* Grundaufbau */
 body {
+    background-color: #c2d4e8;
+    color: #16181d;
+    font-family:Arial, sans-serif;
     margin: 0;
-    background-color: var(--hintergrund);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.5;
+    /* color = Textfarbe und wenn PC Arial nicht hat dann Schrift ohne Serifen*/
 }
 
-main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 30px 20px;
-}
-
-h1 {
-    font-size: 56px;
-    line-height: 1;
-    margin: 15px 0 20px 0;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-/* Navigation oben */
 header {
-    display: flex;
-    justify-content: space-between;
+    display: flex; /*Kopfzeile horizontal*/
+    justify-content: space-between; /*Schiebt an den Rand*/
     align-items: center;
     padding: 20px 40px;
-    border-bottom: 1px solid var(--text);
+    border-bottom: 1px solid #16181d;
 }
 
 .logo {
     font-family: monospace;
     font-weight: bold;
     text-decoration: none;
-    color: var(--text);
+    color: #16181d;
 }
 
 nav a {
     font-family: monospace;
     text-decoration: none;
-    color: var(--text);
-    margin: 0 15px;
+    color: #16181d;
+    margin: 0 15px; /*Abstand zwischen Nav-Buttons*/
+    padding-bottom: 4px;
 }
 
-nav a.aktiv {
+nav a:hover {
+    color: #e64833;
+}
+
+nav a.roter-strich {
     font-weight: bold;
-    border-bottom: 2px solid var(--akzent);
+    border-bottom: 2px solid #e64833;
 }
 
 #dark-button {
-    background-color: var(--text);
-    color: var(--hintergrund);
+    background-color: #16181d;
+    color: #c2d4e8;
     border: none;
     padding: 8px 14px;
     font-family: monospace;
@@ -80,182 +48,135 @@ nav a.aktiv {
     cursor: pointer;
 }
 
-/* Kleine rote Labels */
-.rot-label {
-    background-color: var(--akzent);
-    color: white;
-    font-family: monospace;
-    font-size: 12px;
-    padding: 4px 8px;
+#dark-button:hover {
+    background-color: #e64833;
+    color: #ffffff;
 }
 
-.rot-text {
-    color: var(--akzent);
-    font-family: monospace;
-    font-size: 12px;
-    font-weight: bold;
+
+/* Zähmt riesige Bilder: kein Bild darf breiter als seine Box werden */
+img {
+    max-width: 100%;
+    height: auto;
 }
 
-/* Startseite: Hero-Bereich */
+/* Oberer Bereich (Hero): Text links und Bild rechts nebeneinander */
 .hero {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
     display: flex;
     align-items: center;
     gap: 40px;
-    margin-bottom: 30px;
 }
 
-.hero-text {
-    flex: 1;
-}
-
+/* Gibt der linken Text-Box und der rechten Bild-Box je 50% Platz */
+.hero-text,
 .hero-bild {
     flex: 1;
 }
 
-/* Schwarzer Banner */
-.banner {
-    background-color: var(--box);
-    color: var(--box-text);
+/* Rotes Etikett über der Hauptüberschrift */
+.rot-label {
+    background-color: #e64833;
+    color: #ffffff;
     font-family: monospace;
     font-size: 12px;
-    text-align: center;
-    padding: 12px;
-    margin-bottom: 30px;
+    font-weight: bold;
+    padding: 4px 8px;
 }
 
-/* 3 Karten auf der Startseite */
-.drei-spalten {
+/* Grosse Überschrift im Hero-Bereich */
+h1 {
+    font-size: 56px;
+    line-height: 1;
+    margin: 16px 0 20px 0;
+}
+/* 3 Spalten, mittig zentriert mit 1100px Maximalbreite – klebt nicht mehr am Rand */
+.deck-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
 }
 
-.karte {
-    border: 1px solid var(--text);
-    padding: 15px;
+/* Ohne Rahmen, damit es nicht wie ein klickbarer Button wirkt */
+.deck-karte {
+    padding: 16px 20px 30px 20px;
     text-align: center;
 }
 
-.karte p {
-    text-align: left;
+.deck-karte img {
+    max-height: 400px;
+    width: auto;
+    transition: transform 0.25s ease;
 }
 
-.karte img {
-    max-height: 320px;
-    margin-top: 15px;
+/* Blueprint-Inspektion beim Drüberfahren */
+.deck-karte:hover img {
+    transform: rotate(-3deg) scale(1.06);
 }
 
-/* Bilder im Dark Mode wechseln */
-.bild-dunkel {
-    display: none;
-}
-
-body.dark .bild-hell {
-    display: none;
-}
-
-body.dark .bild-dunkel {
-    display: inline;
-}
-
-/* Dunkle Box (Technische Daten & Impressum) */
-.dunkel-box {
-    background-color: var(--box);
-    color: var(--box-text);
-    padding: 25px;
-}
-
-.daten-zeile {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 20px;
-    margin-top: 15px;
-    font-family: monospace;
-}
-
-/* 2 Spalten (Über mich & Kontakt) */
-.zwei-spalten {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.story-bild {
-    margin-top: 20px;
+/* Standardmässig unsichtbar (opacity: 0) */
+.deck-info {
     display: block;
-}
-
-.dunkel-box h3 {
-    color: var(--akzent);
+    margin-top: 18px;
     font-family: monospace;
     font-size: 13px;
-    margin-top: 20px;
+    font-weight: bold;
+    color: #e64833;
+    opacity: 0;
+    transition: opacity 0.25s ease;
 }
 
-.dunkel-box p {
-    font-size: 13px;
+/* Wird erst beim Hovern eingeblendet */
+.deck-karte:hover .deck-info {
+    opacity: 1;
 }
 
-/* Formular auf der Kontaktseite */
-form {
-    display: flex;
-    flex-direction: column;
-}
-
-input, textarea {
-    margin-top: 6px;
-    margin-bottom: 20px;
-    padding: 10px;
-    background: transparent;
-    border: 1px solid var(--text);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-}
-
-.senden-btn {
-    background-color: var(--text);
-    color: var(--hintergrund);
-    border: none;
-    padding: 14px;
+/* Rote Beschriftung über jedem Deck */
+.rot-text {
+    font-size: 28px;
+    color: #e64833;
     font-family: monospace;
     font-weight: bold;
-    cursor: pointer;
+    margin-top: 0;
+    margin-bottom: 25px;
 }
 
-/* Footer unten */
+/* Fusszeile ganz unten */
 footer {
-    border-top: 1px solid var(--text);
-    padding: 15px 40px;
+    border-top: 1px solid #16181d;
+    padding: 20px 40px;
     text-align: right;
     font-family: monospace;
-    font-size: 12px;
 }
 
-/* Handy-Ansicht (Responsive) */
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
+/* Schwarzer Laufband-Ticker (Sichtfenster) */
+.laufband {
+    background-color: #16181d;
+    color: #c2d4e8;
+    font-family: monospace;
+    font-size: 13px;
+    padding: 12px 0;
+    margin: 40px 0;
+    overflow: hidden; /* Ohne diesen Befehl würde die ganze Webseite nach rechts extrem breit werden*/
+    white-space: nowrap; /* Verhindert, dass der Text in eine zweite Zeile umbricht */
+}
+.laufband-inhalt {
+    display: inline-block;
+    width: max-content;/* Zwingt die Box auf die echte Gesamtbreite aller 4 Texte */
+    animation: laufband-animation 25s linear infinite;
+}
 
-    h1 {
-        font-size: 40px;
+/* Zweimal derselbe Text im HTML sorgt dafür, dass bei -50% nahtlos der zweite Text übernimmt */
+@keyframes laufband-animation {
+    0% {
+        transform: translateX(0);
     }
-
-    .hero {
-        flex-direction: column;
-    }
-
-    .drei-spalten, .zwei-spalten {
-        grid-template-columns: 1fr;
-    }
-
-    .daten-zeile {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .banner {
-        display: none;
+    100% {
+        transform: translateX(-50%);
     }
 }

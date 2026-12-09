@@ -8,83 +8,95 @@
 </head>
 <body>
 
-<header>
-    <a href="index.html" class="logo">DECK // 8.25</a>
-    <nav>
-        <a href="index.html" class="aktiv">01 HOME</a>
-        <a href="ueber-mich.html">02 ÜBER MICH &amp; IMPRESSUM</a>
-        <a href="kontakt.html">03 KONTAKT</a>
-    </nav>
-    <button id="dark-button" onclick="wechselModus()">DARK MODE</button>
-</header>
+    <!--Kopfbereich oben auf der Seite-->
+    <header>
+        <!--Logo links: ein Link, der zur Startseite führt-->
+        <!-- Hypertext Reference und a = Anker-->
+        <a href="index.html" class="logo">DECK // 8.25</a>
 
-<main>
-    <!-- Oben: Titel links, Bild rechts -->
-    <section class="hero">
-        <div class="hero-text">
-            <span class="rot-label">7-PLY MAPLE</span>
-            <h1>8.25"<br>MEDIUM<br>CONCAVE</h1>
-            <p>Unbranded Canadian Maple Deck. Keine Logos, kein Hype – nur 7 Lagen gepresstes Ahornholz für maximale Kontrolle.</p>
-        </div>
-        <div class="hero-bild">
-            <img src="images/AI_Bild_Skateboard.png" alt="Skater macht einen Trick">
-        </div>
-    </section>
+        <!--Navigation in der Mitte-->
+        <nav>
+            <a href="index.html" class="roter-strich">01 HOME</a>
+            <a href="ueber-mich.html">02 ÜBER MICH &amp; IMPRESSUM</a>
+            <!--Und-Zeichen ist ein Steuerzeichen, darum amp und ;-->
+            <a href="kontakt.html">03 KONTAKT</a>
+        </nav>
 
-    <!-- Schwarzer Streifen -->
-    <div class="banner">
-        8.25" WIDTH — 31.8" LENGTH — 14.25" WHEELBASE — 7-PLY CANADIAN MAPLE — MEDIUM CONCAVE
-    </div>
+        <!--Knopf rechts für Dark Mode-->
+        <button id="dark-button">DARK MODE</button>
+    </header>
 
-    <!-- 3 Ansichten nebeneinander -->
-    <section class="drei-spalten">
-        <article class="karte">
-            <p class="rot-text">SIDE PROFILE</p>
-            <img src="images/seite_hell.png" alt="Deck Seite hell" class="bild-hell">
-            <img src="images/seite_dunkel.png" alt="Deck Seite dunkel" class="bild-dunkel">
-        </article>
+    <!-- <main> = Hauptbereich der Seite (darf pro Seite nur 1x vorkommen) -->
+    <main>
+        <!-- <section> = Thematischer Abschnitt, class="hero" verbindet ihn mit CSS -->
+        <section class="hero">
 
-        <article class="karte">
-            <p class="rot-text">BOTTOM</p>
-            <img src="images/unten_hell.png" alt="Deck Unten hell" class="bild-hell">
-            <img src="images/unten_dunkel.png" alt="Deck Unten dunkel" class="bild-dunkel">
-        </article>
+            <!--<div> = Unsichtbare Verpackungsbox für den linken Text-Teil-->
+            <div class="hero-text">
 
-        <article class="karte">
-            <p class="rot-text">TOP VIEW</p>
-            <img src="images/oben_hell.png" alt="Deck Oben hell" class="bild-hell">
-            <img src="images/oben_dunkel.png" alt="Deck Oben dunkel" class="bild-dunkel">
-        </article>
-    </section>
+                <!-- <span> = Kleine Text-Box in einer Zeile für das rote Etikett -->
+                <span class="rot-label">7-PLY MAPLE</span>
 
-    <!-- Technische Daten unten -->
-    <section class="dunkel-box">
-        <p class="rot-text">TECHNISCHE DATEN</p>
-        <div class="daten-zeile">
-            <div>
-                <small>BREITE</small>
-                <p>8.25 INCH (20.95 CM)</p>
+                <!-- <h1> = Hauptüberschrift, <br> = Break (erzwingt Zeilenumbruch, kein End-Tag) -->
+                <h1>8.25"<br>MEDIUM<br>CONCAVE</h1>
+
+                <!-- <p> = Paragraph (normaler Textabsatz) -->
+                <p>Unbranded Canadian Maple Deck. Keine Logos, kein Hype – nur 7 Lagen gepresstes Ahornholz für maximale Kontrolle.</p>
             </div>
-            <div>
-                <small>KONSTRUKTION</small>
-                <p>7-PLY HARD ROCK MAPLE</p>
+<!-- Zweite Verpackungsbox für das rechte Bild (damit Flexbox Text und Bild nebeneinander stellt) -->
+            <div class="hero-bild">
+                <!-- <img> = Bild (hat kein End-Tag). src = Dateipfad, alt = Beschreibung für Barrierefreiheit -->
+                <img src="images/AI_Bild_Skateboard2.png" alt="Skater macht einen Trick über ein Geländer">
             </div>
-            <div>
-                <small>CONCAVE</small>
-                <p>MEDIUM / STEEP KICK</p>
-            </div>
-            <div>
-                <small>PRESSUNG</small>
-                <p>COLD-PRESSED EPOXY</p>
+        </section>
+
+        <!-- Schwarzer Laufband-Ticker, läuft endlos -->
+        <div class="laufband">
+            <div class="laufband-inhalt">
+                <span>8.25" WIDTH &nbsp;//&nbsp; 31.8" LENGTH &nbsp;//&nbsp; 14.25" WHEELBASE &nbsp;//&nbsp; 7-PLY CANADIAN MAPLE &nbsp;//&nbsp; MEDIUM CONCAVE &nbsp;//&nbsp;</span>
+                <span>8.25" WIDTH &nbsp;//&nbsp; 31.8" LENGTH &nbsp;//&nbsp; 14.25" WHEELBASE &nbsp;//&nbsp; 7-PLY CANADIAN MAPLE &nbsp;//&nbsp; MEDIUM CONCAVE &nbsp;//&nbsp;</span>
+                <span>8.25" WIDTH &nbsp;//&nbsp; 31.8" LENGTH &nbsp;//&nbsp; 14.25" WHEELBASE &nbsp;//&nbsp; 7-PLY CANADIAN MAPLE &nbsp;//&nbsp; MEDIUM CONCAVE &nbsp;//&nbsp;</span>
+                <span>8.25" WIDTH &nbsp;//&nbsp; 31.8" LENGTH &nbsp;//&nbsp; 14.25" WHEELBASE &nbsp;//&nbsp; 7-PLY CANADIAN MAPLE &nbsp;//&nbsp; MEDIUM CONCAVE &nbsp;//&nbsp;</span>
+                <!-- &nbsp; = geschütztes grosses Leerzeichen (damit HTML mehrere Abstände nicht verschluckt);
+                 2x gleicher Text = nahtlose Endlosschleife -->
             </div>
         </div>
-    </section>
-</main>
 
-<footer>
-    <p>8.25" DECK</p>
-</footer>
 
-<script src="script.js"></script>
+        <!-- Vorzeige-Element: Sektion für die 3 Deck-Ansichten nebeneinander (mit CSS Grid) -->
+        <section class="deck-grid">
+            <!-- 1. Karte (links): BOTTOM -->
+            <article class="deck-karte">
+                <p class="rot-text">BOTTOM</p>
+                <img src="images/unten_dunkel.png" alt="Unterseite des Decks aus Ahornholz">
+                <span class="deck-info">[ 7-PLY HARD ROCK MAPLE ]</span>
+                <!-- <span> = Inline-Box für kurzen Text (im Gegensatz zu <div> keinen Zeilenumbruch);
+               class verbindet es mit CSS-->
+            </article>
+
+            <!-- 2. Karte (Mitte): SIDE PROFILE -->
+            <article class="deck-karte">
+                <p class="rot-text">SIDE PROFILE</p>
+                <img src="images/seite_dunkel.png" alt="Seitenprofil des 8.25 Zoll Decks">
+                <span class="deck-info">[ MEDIUM / STEEP KICK ]</span>
+            </article>
+
+            <!-- 3. Karte (rechts): TOP VIEW -->
+            <article class="deck-karte">
+                <p class="rot-text">TOP VIEW</p>
+                <img src="images/oben_dunkel.png" alt="Oberseite des Decks mit schwarzem Griptape">
+                <span class="deck-info">[ 80-GRIT BLACK TAPE ]</span>
+            </article>
+        </section>
+    </main>
+
+    <!-- <footer> = Semantische Fusszeile ganz unten auf der Seite -->
+    <footer>
+        <p>8.25" DECK</p>
+    </footer>
+
+
+
+
 </body>
 </html>
